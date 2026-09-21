@@ -19,18 +19,6 @@ torch.set_float32_matmul_precision("high")
 
 adata_ref = sc.read_h5ad('adata_merge_back_tumhigh100_u20_imm_str_mus_sample_assigned_with_detailed_or_per_sample_based_7MPs_annotation.h5ad')
 
-# adata_query = sc.read_h5ad('/omics/odcf/analysis/OE0606_projects/xenium_projects/2024_09_Ewing_Scarcoma_project_HL/objects/nucleus_only/integrated_analysis_2024summer/EwS_xenium_merge_WS191_TMA_14_15_16_nucleus_only_post_qc_filter_raw_tumor_only_no_tonsil_low_counts_100.h5ad')
-#adata_query = adata_query[adata_query.obs.total_counts < 100].copy()
-
-
-# adata_query.obs['General_celltype'] = 'unassgined'
-# adata_query.obs['Detailed_celltype'] = 'unassgined'
-
-# adata_ref.obs['count_quality'] = 'high'
-# adata_query.obs['count_quality'] = 'low'
-
-
-
 adata_ref.layers["counts"] = adata_ref.X.copy()
 
 scvi.model.SCVI.setup_anndata(adata_ref, batch_key="sample", layer="counts")
@@ -69,10 +57,6 @@ sc.pp.neighbors(adata_ref, use_rep=SCANVI_LATENT_KEY)
 sc.tl.umap(adata_ref)
 
 adata_ref.write_h5ad('adata_ref_scANVI_processed.h5ad')
-
-
-
-# scanvi_ref = scvi.model.SCANVI.load('/omics/odcf/analysis/OE0606_projects/xenium_projects/2024_09_Ewing_Scarcoma_project_HL/objects/nucleus_only/analysis_for_publication/Model_scANVI_EwS_xenium3centers_nucleus_only_7MPs_high100ref_nb_oldtumhigh100_noEWING2008_u20',adata=adata_ref)
 
 adata_query = sc.read_h5ad('adata_merged_sample_assigned_post_qc_filter_u20.h5ad')
 #adata_query = adata_query[adata_query.obs.total_counts < 100].copy()
