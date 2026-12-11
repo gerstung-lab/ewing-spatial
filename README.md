@@ -359,4 +359,4 @@ Copyright © 2026 Deutsches Krebsforschungszentrum (DKFZ), Heidelberg, Germany. 
 
 ## Contact
 
-Heng Luo, Division of AI and Cancer Evolution, German Cancer Research Center (DKFZ), Heidelberg.
+Heng Luo, Division of AI in Oncology, German Cancer Research Center (DKFZ), Heidelberg.
