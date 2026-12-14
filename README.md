@@ -1,4 +1,4 @@
-# ewing-spatial
+# Spatial neighborhood organization shapes clinical heterogeneity in Ewing sarcoma
 
 Analysis code for the Xenium spatial transcriptomics dataset of Ewing sarcoma (EwS) described in
 
